@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yee的助教倉庫</title>
+<title>Yee 的助教倉庫</title>
 <meta name="claude:search" content="Yee的助教倉庫：助教課程資料網站的雛形。頂端是由圓、三角形、方形等簡單幾何圖形組成的綠色橫幅，網站標題寫在橫幅上，下面是選單。分頁有首頁、115-1 高等微積分(一)、115-2 高等微積分(二)、115-2 高等幾何(一)。每個課程頁有課程介紹（課名、時間、地點、評分標準、課程內容）和教材與紀錄（習題、考卷、教材區），檔案連到 Google 雲端硬碟。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
@@ -62,8 +62,8 @@ footer .col{padding-top:16px;padding-bottom:28px}
     <circle cx="398" cy="140" r="10" fill="none" stroke="#e8c46a" stroke-width="2"/>
   </svg>
   <div class="col">
-    <a href="#home">Yee的助教倉庫</a>
-    <p>助教課的習題、考卷與教材</p>
+    <a href="#home">Yee 的助教倉庫</a>
+    <p>國立臺灣師範大學 數學系 ˙ NTNU</p>
   </div>
 </header>
 <div class="navbar">
@@ -98,19 +98,9 @@ a.row:hover{background:var(--soft)}
 </style>
   <!-- ============ 首頁 ============ -->
   <section class="page" id="view-home">
-    <h1>首頁</h1>
-    <p class="lede">這裡放我擔任助教的課程資料。</p>
-
-    <div class="block">
-      <h2>自我介紹</h2>
-      <p class="todo">這裡之後換成你的自我介紹：我是 Yee，就讀的學校與系所、擔任哪些課的助教、聯絡方式等等。</p>
-    </div>
-
-    <div class="block">
-      <h2>關於這個網站</h2>
-      <p>每門課有自己的分頁。分頁上方是課程介紹，包含課名、時間、地點、評分標準與課程內容；下方是教材與紀錄，分成習題、考卷和教材區，檔案放在 Google 雲端硬碟。</p>
-    </div>
-
+    <h1>Welcom</h1>
+    <p class="lede">這裡會放置我擔任的助教課程的相關資訊以及助教課教材</p>
+    
     <div class="block">
       <h2>課程</h2>
       <ul class="rows" id="home-courses">
@@ -159,8 +149,8 @@ a.row:hover{background:var(--soft)}
    ===================================================================== */
 const COURSES = [
   { id: "c115-1-advanced-calculus-1", sem: "115-1", name: "高等微積分(一)",
-    time: "（待填）", place: "（待填）",
-    grading: ["（待填，例如：作業 30%）", "（待填，例如：期中考 30%）", "（待填，例如：期末考 40%）"],
+    time: "Tue 3-4, Thu 6-8", place: "S201",
+    grading: ["Homework 20%", "Midterm 40%", "Final 40%"],
     topics: ["（待填）"],
     folder: "",
     exercises: [
