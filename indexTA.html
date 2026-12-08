@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yee的助教倉庫</title>
+<meta name="claude:search" content="Yee的助教倉庫：助教課程資料網站的雛形。頂端是由圓、三角形、方形等簡單幾何圖形組成的綠色橫幅，網站標題寫在橫幅上，下面是選單。分頁有首頁、115-1 高等微積分(一)、115-2 高等微積分(二)、115-2 高等幾何(一)。每個課程頁有課程介紹（課名、時間、地點、評分標準、課程內容）和教材與紀錄（習題、考卷、教材區），檔案連到 Google 雲端硬碟。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>
+/* 版面：幾何橫幅（標題在上面）→ 一行選單 → 置中單欄 760px */
+:root{--bg:#fbfbf9;--ink:#1d2320;--muted:#6a736e;--line:#dfe3df;--accent:#1f5c4a;--soft:#eaf1ed;
+  --banner:#1f5c4a;--banner-ink:#f4f8f5;
+  --display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141816;--ink:#e3e8e4;--muted:#95a09a;--line:#2b322e;--accent:#8fd0b6;--soft:#1d2a25;--banner:#17463a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141816;--ink:#e3e8e4;--muted:#95a09a;--line:#2b322e;--accent:#8fd0b6;--soft:#1d2a25;--banner:#17463a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.3;margin:0;text-wrap:balance}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.col{max-width:760px;margin:0 auto;padding:0 20px}
+.banner{background:var(--banner);color:var(--banner-ink);position:relative;overflow:hidden}
+.banner .col{position:relative;padding-top:46px;padding-bottom:42px}
+.banner a{color:inherit;text-decoration:none;font-family:var(--display);font-weight:600;font-size:clamp(30px,6vw,44px);line-height:1.2;display:inline-block;position:relative}
+.banner p{margin:8px 0 0;font-size:14px;color:#c9ddd3;position:relative}
+.shapes{position:absolute;right:-10px;top:0;height:100%;width:auto;max-width:62%;opacity:.95}
+@media (max-width:560px){.shapes{opacity:.45;max-width:80%}}
+.navbar{border-bottom:1px solid var(--line)}
+.navclip{overflow:hidden;padding:14px 0 12px}
+.nav{display:flex;flex-wrap:wrap;row-gap:8px;margin-left:-17px}
+.nav a{margin-left:-1px;border-left:1px solid var(--line);padding:0 16px;color:var(--muted);text-decoration:none;font-size:15px;line-height:1.5;white-space:nowrap}
+.nav a span{display:inline-block;padding-bottom:2px;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--ink);font-weight:500}
+.nav a[aria-current="page"] span{border-bottom-color:var(--accent)}
+main{padding-top:40px;padding-bottom:72px;min-height:50vh}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .col{padding-top:16px;padding-bottom:28px}
+</style>
+<header class="banner">
+  <!-- 橫幅的幾何圖形：圓、三角形、方形、線段與點 -->
+  <svg class="shapes" viewBox="0 0 420 180" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+    <circle cx="330" cy="70" r="62" fill="none" stroke="#8fd0b6" stroke-width="2"/>
+    <circle cx="330" cy="70" r="4" fill="#8fd0b6"/>
+    <line x1="330" y1="70" x2="384" y2="39" stroke="#8fd0b6" stroke-width="2"/>
+    <polygon points="150,150 250,150 200,64" fill="#2f7a63"/>
+    <rect x="236" y="96" width="62" height="62" fill="none" stroke="#f4f8f5" stroke-width="2" transform="rotate(14 267 127)"/>
+    <circle cx="118" cy="58" r="18" fill="#e8c46a"/>
+    <line x1="40" y1="165" x2="420" y2="165" stroke="#3d8a72" stroke-width="2"/>
+    <circle cx="70" cy="120" r="3" fill="#f4f8f5"/>
+    <circle cx="96" cy="140" r="3" fill="#f4f8f5"/>
+    <circle cx="398" cy="140" r="10" fill="none" stroke="#e8c46a" stroke-width="2"/>
+  </svg>
+  <div class="col">
+    <a href="#home">Yee的助教倉庫</a>
+    <p>助教課的習題、考卷與教材</p>
+  </div>
+</header>
+<div class="navbar">
+  <div class="col"><div class="navclip">
+    <nav class="nav" id="nav" aria-label="主選單">
+      <a href="#home" data-nav="home"><span>首頁</span></a>
+      <a href="#c115-1-advanced-calculus-1"><span>115-1 高等微積分(一)</span></a>
+      <a href="#c115-2-advanced-calculus-2"><span>115-2 高等微積分(二)</span></a>
+      <a href="#c115-2-advanced-geometry-1"><span>115-2 高等幾何(一)</span></a>
+    </nav>
+  </div></div>
+</div>
+
+<main class="col">
+<style>
+.page h1{font-size:30px}
+.lede{color:var(--muted);margin:6px 0 0}
+.block{margin-top:40px}
+.block > h2{font-size:20px;padding-bottom:6px;border-bottom:2px solid var(--ink);margin-bottom:12px}
+.block p{margin:0 0 12px}
+.todo{color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:10px 14px;font-size:14px}
+.sample{font-family:var(--body);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;padding:12px 2px;color:var(--ink);text-decoration:none}
+a.row:hover{background:var(--soft)}
+.row .code{color:var(--accent);min-width:54px}
+.row .main{flex:1;min-width:180px}
+.row .note{color:var(--muted);font-size:14px;margin-left:8px}
+.row .meta{color:var(--muted);font-size:13px;white-space:nowrap}
+.row .go{color:var(--accent);font-size:13px;white-space:nowrap}
+</style>
+  <!-- ============ 首頁 ============ -->
+  <section class="page" id="view-home">
+    <h1>首頁</h1>
+    <p class="lede">這裡放我擔任助教的課程資料。</p>
+
+    <div class="block">
+      <h2>自我介紹</h2>
+      <p class="todo">這裡之後換成你的自我介紹：我是 Yee，就讀的學校與系所、擔任哪些課的助教、聯絡方式等等。</p>
+    </div>
+
+    <div class="block">
+      <h2>關於這個網站</h2>
+      <p>每門課有自己的分頁。分頁上方是課程介紹，包含課名、時間、地點、評分標準與課程內容；下方是教材與紀錄，分成習題、考卷和教材區，檔案放在 Google 雲端硬碟。</p>
+    </div>
+
+    <div class="block">
+      <h2>課程</h2>
+      <ul class="rows" id="home-courses">
+        <li><a class="row" href="#c115-1-advanced-calculus-1"><span class="code mono">115-1</span><span class="main">高等微積分(一)</span><span class="go">課程頁面 →</span></a></li>
+        <li><a class="row" href="#c115-2-advanced-calculus-2"><span class="code mono">115-2</span><span class="main">高等微積分(二)</span><span class="go">課程頁面 →</span></a></li>
+        <li><a class="row" href="#c115-2-advanced-geometry-1"><span class="code mono">115-2</span><span class="main">高等幾何(一)</span><span class="go">課程頁面 →</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+<style>
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 24px;margin:0}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+.facts ul,.facts ol{margin:0;padding-left:1.3em}
+.group{margin-top:24px}
+.group h3{font-family:var(--body);font-size:15px;font-weight:700;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.empty{color:var(--muted);padding:12px 2px;margin:0;border-bottom:1px solid var(--line);font-size:14px}
+.folder{display:inline-block;margin-top:18px;font-size:14px}
+@media (max-width:480px){.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dt{margin-top:10px;font-size:13px}}
+</style>
+  <!-- ============ 課程頁（由下方資料產生） ============ -->
+  <section class="page" id="view-course" hidden></section>
+</main>
+
+<footer><div class="col">聯絡信箱：<a href="mailto:ian010460@gmail.com">ian010460@gmail.com</a></div></footer>
+
+<script>
+/* =====================================================================
+   資料區：之後新增課程或檔案，只要改這一段。
+   新增一門課：複製一整個 { ... } 區塊，改內容，選單和首頁會自動多一項。
+
+   id      只能用英文、數字、連字號（會出現在網址裡）
+   grading 評分標準，一項一行
+   topics  課程內容，一項一行
+   folder  這門課的雲端硬碟「資料夾 ID」（可不填）
+
+   檔案的連結有兩種寫法（擇一）：
+     drive: "檔案ID"      ← Google 雲端硬碟檔案的 ID，按「下載檔案」會直接下載
+     url:   "https://..." ← 任何其他網址
+   兩個都沒填時，頁面會顯示「尚未連結」。
+
+   檔案 ID 怎麼找：在雲端硬碟對檔案按「共用 → 複製連結」，會得到
+     https://drive.google.com/file/d/這一串就是檔案ID/view?usp=sharing
+   共用設定要選「知道連結的任何人」都能檢視，學生才下載得到。
+   ===================================================================== */
+const COURSES = [
+  { id: "c115-1-advanced-calculus-1", sem: "115-1", name: "高等微積分(一)",
+    time: "（待填）", place: "（待填）",
+    grading: ["（待填，例如：作業 30%）", "（待填，例如：期中考 30%）", "（待填，例如：期末考 40%）"],
+    topics: ["（待填）"],
+    folder: "",
+    exercises: [
+      { name: "習題 1", note: "範例", date: "", drive: "" }
+    ],
+    exams: [
+      { name: "期中考", note: "範例", date: "", drive: "" }
+    ],
+    materials: [
+      { name: "助教課講義 第 1 週", note: "範例", date: "", drive: "" }
+    ]
+  },
+  { id: "c115-2-advanced-calculus-2", sem: "115-2", name: "高等微積分(二)",
+    time: "（待填）", place: "（待填）",
+    grading: ["（待填）"],
+    topics: ["（待填）"],
+    folder: "",
+    exercises: [], exams: [], materials: []
+  },
+  { id: "c115-2-advanced-geometry-1", sem: "115-2", name: "高等幾何(一)",
+    time: "（待填）", place: "（待填）",
+    grading: ["（待填）"],
+    topics: ["（待填）"],
+    folder: "",
+    exercises: [], exams: [], materials: []
+  }
+];
+
+/* ============================ 以下是顯示邏輯 ============================ */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fileHref(f){
+  if (f.drive) return "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(f.drive);
+  return f.url || "";
+}
+const listOf = a => "<ul>" + (a || []).map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+
+function fileGroup(title, files){
+  const body = (files && files.length)
+    ? '<ul class="rows">' + files.map(f => {
+        const href = fileHref(f);
+        const inner = '<span class="main">' + esc(f.name) + (f.note ? '<span class="note">' + esc(f.note) + "</span>" : "") + "</span>" +
+          (f.date ? '<span class="meta mono">' + esc(f.date) + "</span>" : "") +
+          (href ? '<span class="go">下載檔案</span>' : '<span class="meta">尚未連結</span>');
+        return "<li>" + (href ? '<a class="row" href="' + esc(href) + '" target="_blank" rel="noopener">' + inner + "</a>" : '<div class="row">' + inner + "</div>") + "</li>";
+      }).join("") + "</ul>"
+    : '<p class="empty">尚未上傳。</p>';
+  return '<div class="group"><h3>' + title + "</h3>" + body + "</div>";
+}
+
+function coursePage(c){
+  const folder = c.folder ? '<a class="folder" href="https://drive.google.com/drive/folders/' + encodeURIComponent(c.folder) + '" target="_blank" rel="noopener">開啟這門課的雲端資料夾 ↗</a>' : "";
+  return "<h1>" + esc(c.name) + "</h1>" +
+    '<p class="lede"><span class="mono">' + esc(c.sem) + "</span></p>" +
+    '<div class="block"><h2>課程介紹</h2><dl class="facts">' +
+      "<dt>課名</dt><dd>" + esc(c.name) + "</dd>" +
+      "<dt>時間</dt><dd>" + esc(c.time) + "</dd>" +
+      "<dt>地點</dt><dd>" + esc(c.place) + "</dd>" +
+      "<dt>評分標準</dt><dd>" + listOf(c.grading) + "</dd>" +
+      "<dt>課程內容</dt><dd>" + listOf(c.topics) + "</dd>" +
+    "</dl></div>" +
+    '<div class="block"><h2>教材與紀錄</h2>' +
+      fileGroup("習題", c.exercises) + fileGroup("考卷", c.exams) + fileGroup("教材區", c.materials) + folder +
+    "</div>";
+}
+
+function renderChrome(){
+  document.getElementById("nav").innerHTML = '<a href="#home" data-nav="home"><span>首頁</span></a>' +
+    COURSES.map(c => '<a href="#' + c.id + '" data-nav="' + c.id + '"><span>' + esc(c.sem) + " " + esc(c.name) + "</span></a>").join("");
+  document.getElementById("home-courses").innerHTML = COURSES.map(c =>
+    '<li><a class="row" href="#' + c.id + '"><span class="code mono">' + esc(c.sem) + '</span><span class="main">' + esc(c.name) +
+    '</span><span class="go">課程頁面 →</span></a></li>').join("");
+}
+
+function route(){
+  const h = location.hash.replace(/^#/, "");
+  const course = COURSES.find(c => c.id === h) || null;
+  const home = document.getElementById("view-home"), page = document.getElementById("view-course");
+  if (course){ page.innerHTML = coursePage(course); home.hidden = true; page.hidden = false; document.title = course.sem + " " + course.name + "｜Yee的助教倉庫"; }
+  else { home.hidden = false; page.hidden = true; document.title = "Yee的助教倉庫"; }
+  document.querySelectorAll("#nav a").forEach(a => {
+    if (a.dataset.nav === (course ? course.id : "home")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+}
+renderChrome();
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
