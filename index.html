@@ -151,7 +151,8 @@ const COURSES = [
   { id: "c115-1-advanced-calculus-1", sem: "115-1", name: "高等微積分(一)",
     time: "Tue 3-4, Thu 6-8", place: "S201",
     grading: ["Homework 20%", "Midterm 40%", "Final 40%"],
-    topics: ["（待填）"],
+    topics: ["Completeness of real numbers", "Sequences in reals", "Functions in reals", "Differentiability on reals", "Integrability on reals", "Series of reals", "Series of functions"],
+    books: ["Wade, An Introduction to Analysis (4 edition)"],
     folder: "",
     exercises: [
       { name: "習題 1", note: "範例", date: "", drive: "" }
@@ -164,16 +165,18 @@ const COURSES = [
     ]
   },
   { id: "c115-2-advanced-calculus-2", sem: "115-2", name: "高等微積分(二)",
-    time: "（待填）", place: "（待填）",
+    time: "Tue 3-4, Thu 6-8", place: "S201",
     grading: ["（待填）"],
-    topics: ["（待填）"],
+    topics: ["Euclidean spaces", "Convergence in R^n", "Differentiability on R^n", "Integrability on R^n", "Vector calculus"],
+    books: ["Wade, An Introduction to Analysis (4 edition)"],
     folder: "",
     exercises: [], exams: [], materials: []
   },
   { id: "c115-2-advanced-geometry-1", sem: "115-2", name: "高等幾何(一)",
     time: "（待填）", place: "（待填）",
-    grading: ["（待填）"],
+    grading: ["Attendance 10%", "Homework 10%", "Midterm 40%", "Final 40%"],
     topics: ["（待填）"],
+    books: ["教師自編講義"],
     folder: "",
     exercises: [], exams: [], materials: []
   }
@@ -210,6 +213,7 @@ function coursePage(c){
       "<dt>地點</dt><dd>" + esc(c.place) + "</dd>" +
       "<dt>評分標準</dt><dd>" + listOf(c.grading) + "</dd>" +
       "<dt>課程內容</dt><dd>" + listOf(c.topics) + "</dd>" +
+      "<dt>參考書目</dt><dd>" + listOf(c.books) + "</dd>" +
     "</dl></div>" +
     '<div class="block"><h2>教材與紀錄</h2>' +
       fileGroup("習題", c.exercises) + fileGroup("考卷", c.exams) + fileGroup("教材區", c.materials) + folder +
